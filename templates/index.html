@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A public information portal for emergency helplines, women’s safety, cybercrime reporting and practical support guidance in India.">
+  <title>SURAKSHA | India Safety & Support</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">S</span><span>SURAKSHA<small>INDIA SAFETY & SUPPORT</small></span></a>
+  <nav><a href="#helplines">Helplines</a><a href="#women">Women’s safety</a><a href="#guides">Safety guides</a><a href="#about">About</a></nav>
+  <a class="nav-emergency" href="tel:112">Call 112 <span>↗</span></a>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="pulse"></span> HELP IS CLOSER THAN YOU THINK</div>
+    <h1>Know where to turn.<br><em>Find help. Stay safe.</em></h1>
+    <p>A simple India-wide directory of emergency helplines and practical guidance for people facing violence, harassment, cybercrime or unsafe situations.</p>
+    <div class="hero-actions"><a class="btn btn-light" href="#helplines">Find a helpline <span>→</span></a><a class="text-link" href="#guides">Explore safety guides ↓</a></div>
+    <div class="trust-line"><span>●</span> Clear information · Official resources · Free to access</div>
+  </div>
+  <div class="hero-art">
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <div class="shield"><div class="shield-inner">✦</div></div>
+    <div class="float-card card-top"><span class="mini-icon">☎</span><div><b>Emergency help</b><small>Available at 112</small></div></div>
+    <div class="float-card card-bottom"><span class="mini-icon pink">♡</span><div><b>You are not alone</b><small>Support is available</small></div></div>
+    <div class="hero-caption">SAFETY · DIGNITY · SUPPORT</div>
+  </div>
+</section>
+
+<section class="urgent-strip">
+  <div><span class="urgent-dot"></span><div><b>In immediate danger?</b><small>Call India’s emergency response number now.</small></div></div>
+  <a href="tel:112" class="urgent-number">112 <span>CALL NOW ↗</span></a>
+</section>
+
+<section class="section" id="helplines">
+  <div class="section-head"><div><div class="eyebrow dark">HELP AT YOUR FINGERTIPS</div><h2>Find the right <em>helpline.</em></h2><p>Search by service or browse the categories below.</p></div><div class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search helplines or keywords..." aria-label="Search helplines"></div></div>
+  <div class="filters" role="group" aria-label="Filter helplines">
+    <button class="filter active" data-filter="All">All services</button><button class="filter" data-filter="Emergency">Emergency</button><button class="filter" data-filter="Women">Women</button><button class="filter" data-filter="Cybercrime">Cybercrime</button><button class="filter" data-filter="Children">Children</button><button class="filter" data-filter="Legal Aid">Legal aid</button><button class="filter" data-filter="Mental Health">Mental health</button>
+  </div>
+  <div class="helpline-grid" id="helplineGrid">
+    {% for h in helplines %}
+    <article class="help-card {% if h.priority %}priority{% endif %}" data-category="{{ h.category }}" data-search="{{ (h.name + ' ' + h.number + ' ' + h.detail + ' ' + h.category)|lower }}">
+      <div class="card-topline"><span class="category">{{ h.category }}</span>{% if h.priority %}<span class="recommended">EMERGENCY</span>{% endif %}</div>
+      <h3>{{ h.name }}</h3><div class="number">{{ h.number }}</div><p>{{ h.detail }}</p>
+      <div class="availability">{{ h.availability }}</div>
+      <a class="call-link" href="tel:{{ h.number }}">Call {{ h.number }} <span>↗</span></a>
+    </article>
+    {% endfor %}
+  </div>
+  <p id="noResults" class="no-results" hidden>No matching helplines. Try another search term.</p>
+  <p class="micro-note">Helpline routing and availability can change by state. If a number does not connect or there is immediate danger, try 112 or contact local police/emergency services.</p>
+</section>
+
+<section class="women-section" id="women">
+  <div class="women-copy"><div class="eyebrow light">A SPACE FOR WOMEN’S SAFETY</div><h2>You deserve to feel<br><em>safe and supported.</em></h2><p>Whether you are facing domestic violence, harassment, stalking or another form of abuse, reaching out for help is a strong first step.</p><a href="tel:181" class="btn btn-pink">Call Women Helpline 181 ↗</a><small>In Gujarat, 181 is also known as Abhayam. Service availability can vary across states.</small></div>
+  <div class="women-info">
+    <div class="women-info-card"><span>01</span><div><b>Immediate danger</b><p>Call 112 for emergency police, fire or ambulance assistance.</p></div></div>
+    <div class="women-info-card"><span>02</span><div><b>Women’s support</b><p>Call 181 for information, support and referrals to relevant services.</p></div></div>
+    <div class="women-info-card"><span>03</span><div><b>Legal assistance</b><p>Call 15100 to ask about free legal aid and local legal services.</p></div></div>
+  </div>
+</section>
+
+<section class="section guides-section" id="guides">
+  <div class="section-head"><div><div class="eyebrow dark">KNOW WHAT YOU CAN DO</div><h2>Practical safety <em>guides.</em></h2><p>Simple steps to help you understand where to start and who can support you.</p></div><div class="guide-callout">You are not responsible for someone else’s violence. Your safety comes first.</div></div>
+  <div class="guide-grid">
+    {% for g in guides %}
+    <article class="guide-card">
+      <div class="guide-tag">{{ g.tag }}</div><h3>{{ g.title }}</h3>
+      <ol>{% for step in g.steps %}<li>{{ step }}</li>{% endfor %}</ol>
+      <div class="guide-note">{{ g.note }}</div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="resource-band" id="about">
+  <div><div class="eyebrow light">TRUSTED GOVERNMENT RESOURCES</div><h2>Information should lead<br>to <em>real support.</em></h2><p>Use official channels for current instructions, complaint registration and legal information.</p></div>
+  <div class="resource-links">
+    <a href="https://112.gov.in/" target="_blank" rel="noopener">Emergency Response System <span>↗</span></a>
+    <a href="https://www.wcd.gov.in/public/women/help" target="_blank" rel="noopener">Ministry of Women & Child Development <span>↗</span></a>
+    <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener">National Cyber Crime Reporting Portal <span>↗</span></a>
+    <a href="https://nalsa.gov.in/" target="_blank" rel="noopener">National Legal Services Authority <span>↗</span></a>
+    <a href="https://www.india.gov.in/directory/helpline" target="_blank" rel="noopener">National Helpline Directory <span>↗</span></a>
+  </div>
+</section>
+</main>
+<footer><a class="brand footer-brand" href="#"><span class="brand-mark">S</span><span>SURAKSHA<small>INDIA SAFETY & SUPPORT</small></span></a><p>Independent public-awareness project. Not an emergency service, government website or legal authority.</p><div>© 2026 SURAKSHA · Built for awareness and access</div></footer>
+<div class="mobile-call"><a href="tel:112">☎ Emergency? Call 112</a></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
